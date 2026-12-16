@@ -1,18 +1,20 @@
+<p align="center"><img src=".github/banner.svg" alt="Neural-Nexus-Studios: An independent, one-person studio: open-source code and the products it ships." width="100%"></p>
+
 # Neural Nexus Studios — Next.js (GitHub Pages)
 
 Dark-themed Next.js site with ChatGPT-style animations, tailored for deployment under `https://avishakeadhikary.github.io/Neural-Nexus-Studios/`.
 
 ## Tech
 - Next.js App Router, static export (`output: 'export'`)
-- Tailwind CSS (dark/red/black theme), Framer Motion
+- Tailwind CSS 4 (dark/red/black theme), Framer Motion
 - Local JetBrains Mono via `@fontsource-variable/jetbrains-mono` (no CDNs)
 
 ## Local Development
 ```bash
 npm install
-npm run dev
+PKB_SOURCE=../personal-knowledge-public npm run dev   # or the default: the published export
 ```
-Dev server mounts under the base path `/Neural-Nexus-Studios`.
+Dev server mounts under the base path `/Neural-Nexus-Studios`. Studio facts (tagline, mission, products) come from the knowledge base export at build time; see AGENTS.md.
 
 ## Build & Export (Static)
 ```bash

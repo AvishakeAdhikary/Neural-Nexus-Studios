@@ -1,48 +1,156 @@
+/* Neural Nexus Studios follows the design language (design-language/, tokens generated from the
+ * portfolio). tokens.css, tailwind4-theme.css and reveal.css are copies of the kit: change them
+ * there and re-copy. Kept unique here: the org voice, the hero, the legal pages and the logo's
+ * own #FF5252 accent node (design-language/divergences.md). */
 @import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist-mono";
 
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./tailwind4-theme.css";
+@import "./reveal.css";
 
 :root {
-  --bg: #0b0b0d;
-  --panel: #101014;
-  --text: #f5f5f7;
-  --muted: #a1a1aa;
-  --accent: #ef4444;
+  --font-jetbrains-mono: "JetBrains Mono Variable";
+  --font-inter: "Inter Variable";
+  --font-geist-mono: "Geist Mono Variable";
 }
 
-html, body, #__next {
-  height: 100%;
+@layer base {
+  html { color-scheme: dark; }
+  html:not([data-motion="reduced"]) { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100dvh;
+    overflow-x: clip;
+    cursor: var(--cur);
+  }
+  html[data-cursor="off"] body { cursor: auto; }
+  a, button, [role="button"], summary, label, select { cursor: var(--cur-lock); }
+  html[data-cursor="off"] :is(a, button, [role="button"], summary, label, select) { cursor: pointer; }
+  input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"]), textarea { cursor: text; }
+  h1, h2, h3, h4 {
+    @apply font-display text-balance;
+    letter-spacing: -0.035em;
+  }
+  code, kbd, pre, samp { @apply font-mono; }
+  ::selection { background: var(--signal-solid); color: var(--on-signal); }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  html { scrollbar-color: var(--signal-deep) transparent; scrollbar-width: thin; }
 }
 
-html {
-  scroll-behavior: smooth;
+/* ── Utilities (same names and meaning as the portfolio) ─────────────────── */
+@utility glow {
+  text-shadow: 0 0 18px var(--signal-glow), 0 0 2px oklch(1 0 0 / 0.25);
+}
+@utility glow-soft {
+  text-shadow: 0 0 22px oklch(1 0 0 / 0.12);
+}
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+@utility panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+@utility hud {
+  @apply font-hud text-[0.68rem] uppercase tracking-[0.18em] text-subtle-foreground;
+}
+@utility link-mono {
+  @apply font-mono underline decoration-dotted decoration-1 underline-offset-4 transition-colors;
+  text-decoration-color: var(--signal-deep);
+  &:hover { color: var(--signal-pale); text-decoration-color: var(--signal); }
+}
+/* Pointer spotlight on cards; --x/--y are set by <Effects>. */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(380px circle at var(--x, 50%) var(--y, -30%), var(--signal-faint), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  &:hover::before { opacity: 1; }
 }
 
-body {
-  @apply bg-[color:var(--bg)] text-[color:var(--text)] font-mono antialiased;
-  background-image: radial-gradient(circle at 20% 10%, rgba(239,68,68,0.10), transparent 40%),
-    radial-gradient(circle at 80% 0%, rgba(255,255,255,0.05), transparent 35%),
-    radial-gradient(circle at 50% 100%, rgba(239,68,68,0.08), transparent 40%);
-  background-attachment: fixed;
-}
-
+/* ── Components ─────────────────────────────────────────────────────────── */
 .container {
   @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
 }
-
+/* Pill button, as the portfolio's Button "outline" variant; .btn-primary is the filled signal one. */
 .btn {
-  @apply inline-flex items-center gap-2 rounded-md border border-zinc-800 bg-[color:var(--panel)] px-4 py-2 text-sm text-[color:var(--text)] shadow-[0_0_20px_rgba(239,68,68,0.35)] transition hover:border-[color:var(--accent)] hover:text-white hover:shadow-[0_0_25px_rgba(239,68,68,0.35)];
+  @apply inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-border-strong bg-card px-5 font-mono text-sm text-foreground transition-[color,background-color,border-color,box-shadow];
+  &:hover { border-color: var(--signal); color: var(--signal-pale); box-shadow: 0 0 0 1px var(--signal-faint), 0 0 24px -6px var(--signal-glow); }
 }
-
+.btn-primary {
+  background: var(--signal-solid);
+  border-color: transparent;
+  color: var(--on-signal);
+  &:hover { background: var(--signal); color: var(--on-signal); }
+}
 .link {
-  @apply text-[color:var(--muted)] underline decoration-dotted underline-offset-4 hover:text-[color:var(--text)] hover:decoration-[color:var(--accent)];
+  @apply link-mono text-muted-foreground hover:text-foreground;
 }
-
 .card {
-  @apply rounded-xl border border-zinc-800 p-6 shadow-inner backdrop-blur-sm transition hover:border-[color:var(--accent)] hover:shadow-[0_0_25px_rgba(239,68,68,0.35)];
-  background-color: var(--panel);
+  @apply panel spotlight p-6 backdrop-blur-sm transition-[border-color,box-shadow];
+  &:hover { border-color: var(--border-strong); box-shadow: 0 0 0 1px var(--signal-faint), 0 18px 40px -24px var(--signal-glow); }
+}
+.code-line {
+  @apply rounded bg-black/50 px-2 py-0.5 font-mono text-[0.85rem] text-muted-foreground;
 }
 
-.code-line {
-  @apply rounded bg-black/50 px-2 py-0.5 text-[0.85rem] text-zinc-300;
+/* ── Home motion (CSS only; transform/opacity) ───────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(40px);
+  will-change: transform;
 }
+.orb-a {
+  left: 10%; top: 20%; width: 16rem; height: 16rem;
+  background: radial-gradient(circle at 30% 30%, var(--signal-glow), transparent 60%);
+  animation: orb-a 18s ease-in-out infinite;
+}
+.orb-b {
+  right: 10%; top: 10%; width: 20rem; height: 20rem;
+  background: radial-gradient(circle at 70% 70%, oklch(1 0 0 / 0.12), transparent 60%);
+  animation: orb-b 20s ease-in-out infinite;
+}
+@keyframes orb-a { 33% { transform: translate(30px, -10px); } 66% { transform: translate(-20px, 10px); } }
+@keyframes orb-b { 33% { transform: translate(-25px, 15px); } 66% { transform: translate(20px, -15px); } }
+
+/* Title letters rise in once (server-rendered text; html.js only, so no-JS shows it plainly). */
+.type-in .word { display: inline-block; white-space: nowrap; }
+html.js .type-in .word > span {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 6px;
+  animation: type-in 0.35s ease-out forwards;
+  animation-delay: calc(var(--i) * 35ms);
+}
+@keyframes type-in { to { opacity: 1; translate: none; } }
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 0.25rem;
+  vertical-align: middle;
+  translate: 0 -0.1em;
+  background: var(--signal);
+  animation: var(--animate-caret);
+}
+@keyframes caret { 50% { opacity: 0; } }

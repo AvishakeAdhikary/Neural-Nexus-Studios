@@ -43,15 +43,15 @@ export default function FocusAreasPage() {
     <main>
       <NavBar />
       <section className="container py-16 sm:py-24">
-        <h1 className="text-3xl font-bold text-white">Focus Areas</h1>
-        <p className="mt-3 max-w-2xl text-[color:var(--muted)]">
+        <h1 className="text-3xl font-bold text-foreground">Focus Areas</h1>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
           Work centered on making AI actually useful in everyday life. No buzzwords — just disciplined engineering and clear results.
         </p>
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {areas.map((s) => (
             <div key={s.title} className="card">
-              <h3 className="text-lg font-semibold text-white">{s.title}</h3>
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[color:var(--muted)]">
+              <h3 className="text-lg font-semibold text-foreground">{s.title}</h3>
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
                 {s.bullets.map((b, i) => (
                   <li key={i}>{b}</li>
                 ))}

@@ -13,7 +13,7 @@ function inline(text, keyBase) {
     if (match.index > last) parts.push(text.slice(last, match.index));
     const token = match[0];
     const key = `${keyBase}-${match.index}`;
-    if (token.startsWith('**')) parts.push(<strong key={key} className="text-white">{token.slice(2, -2)}</strong>);
+    if (token.startsWith('**')) parts.push(<strong key={key} className="text-foreground">{token.slice(2, -2)}</strong>);
     else if (token.startsWith('http'))
       parts.push(<a key={key} href={token} className="underline" rel="noreferrer">{token}</a>);
     else parts.push(<a key={key} href={`mailto:${token}`} className="underline">{token}</a>);
@@ -30,13 +30,13 @@ export function renderMarkdown(source) {
   const flush = () => {
     if (paragraph.length) {
       const k = blocks.length;
-      blocks.push(<p key={k} className="mt-3 text-[color:var(--muted)] leading-relaxed">{inline(paragraph.join(' '), k)}</p>);
+      blocks.push(<p key={k} className="mt-3 text-muted-foreground leading-relaxed">{inline(paragraph.join(' '), k)}</p>);
       paragraph = [];
     }
     if (list.length) {
       const k = blocks.length;
       blocks.push(
-        <ul key={k} className="mt-3 list-disc space-y-1 pl-6 text-[color:var(--muted)]">
+        <ul key={k} className="mt-3 list-disc space-y-1 pl-6 text-muted-foreground">
           {list.map((item, i) => <li key={i}>{inline(item, `${k}-${i}`)}</li>)}
         </ul>,
       );
@@ -50,9 +50,9 @@ export function renderMarkdown(source) {
       flush();
       const k = blocks.length;
       const level = heading[1].length;
-      if (level === 1) blocks.push(<h1 key={k} className="text-3xl font-bold text-white">{heading[2]}</h1>);
-      else if (level === 2) blocks.push(<h2 key={k} className="mt-8 text-xl font-semibold text-white">{heading[2]}</h2>);
-      else blocks.push(<h3 key={k} className="mt-5 font-semibold text-white">{heading[2]}</h3>);
+      if (level === 1) blocks.push(<h1 key={k} className="text-3xl font-bold text-foreground">{heading[2]}</h1>);
+      else if (level === 2) blocks.push(<h2 key={k} className="mt-8 text-xl font-semibold text-foreground">{heading[2]}</h2>);
+      else blocks.push(<h3 key={k} className="mt-5 font-semibold text-foreground">{heading[2]}</h3>);
     } else if (/^\s*[-*]\s+/.test(line)) {
       if (paragraph.length) flush();
       list.push(line.replace(/^\s*[-*]\s+/, ''));

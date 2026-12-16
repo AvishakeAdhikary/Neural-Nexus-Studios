@@ -1,0 +1,24 @@
+/* reveal.css: content is visible by default; motion is an enhancement.
+ * Port of the portfolio's fail-safe reveal. JS marks only elements that start below the fold
+ * with [data-pending] and removes it on intersection. No JS, failed JS or reduced motion:
+ * everything simply shows. The 4 s failsafe guarantees visibility even if JS stalls. */
+html.js [data-pending] {
+  opacity: 0;
+  translate: 0 14px;
+  animation: reveal-failsafe 0s 4s forwards;
+}
+[data-reveal] {
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes reveal-failsafe { to { opacity: 1; translate: none; } }
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+html[data-motion="reduced"] [data-pending] { opacity: 1; translate: none; }
+/* Infinite animations pause offscreen: add .pause-offscreen and toggle [data-offscreen]. */
+.pause-offscreen[data-offscreen] { animation-play-state: paused; }

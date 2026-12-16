@@ -1,5 +1,7 @@
 import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
+import ContactForm from '@/components/ContactForm';
+import { studio } from '@/data/studio';
 
 export const metadata = { title: 'Contact · Neural Nexus Studios' };
 
@@ -8,25 +10,11 @@ export default function ContactPage() {
     <main>
       <NavBar />
       <section className="container py-16 sm:py-24">
-        <h1 className="text-3xl font-bold text-white">Contact</h1>
-        <p className="mt-4 max-w-2xl text-[color:var(--muted)]">
-          Tell us about your project. We’ll get back within 48 hours.
+        <h1 className="text-3xl font-bold text-foreground">Contact</h1>
+        <p className="mt-4 max-w-2xl text-muted-foreground">
+          Write to <a href={`mailto:${studio.email}`}>{studio.email}</a>, or fill this in and it opens in your email app, ready to send.
         </p>
-        <form className="mt-8 max-w-xl space-y-4">
-          <div>
-            <label className="mb-1 block text-xs text-[color:var(--muted)]">Name</label>
-            <input className="w-full rounded-md border border-zinc-800 bg-[color:var(--panel)] p-2 text-sm text-white outline-none ring-[color:var(--accent)]/30 focus:ring-2" />
-          </div>
-          <div>
-            <label className="mb-1 block text-xs text-[color:var(--muted)]">Email</label>
-            <input type="email" className="w-full rounded-md border border-zinc-800 bg-[color:var(--panel)] p-2 text-sm text-white outline-none ring-[color:var(--accent)]/30 focus:ring-2" />
-          </div>
-          <div>
-            <label className="mb-1 block text-xs text-[color:var(--muted)]">Message</label>
-            <textarea rows={5} className="w-full resize-y rounded-md border border-zinc-800 bg-[color:var(--panel)] p-2 text-sm text-white outline-none ring-[color:var(--accent)]/30 focus:ring-2" />
-          </div>
-          <button type="submit" className="btn">Send</button>
-        </form>
+        <ContactForm email={studio.email} />
       </section>
       <Footer />
     </main>

@@ -2,12 +2,8 @@
   "compilerOptions": {
     "allowJs": true,
     "checkJs": false,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"],
-      "@/components/*": ["components/*"],
-      "@/app/*": ["app/*"],
-      "@/data/*": ["data/*"]
+      "@/*": ["./*"]
     }
   }
 }

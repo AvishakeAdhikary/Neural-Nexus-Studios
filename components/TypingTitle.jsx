@@ -1,27 +1,24 @@
-"use client";
-import { motion } from 'framer-motion';
-
+// The title is server-rendered whole (screen readers and crawlers read one heading); its letters
+// rise in with a CSS stagger once html.js is set, and the caret blinks with the design's timing.
+// Letters are grouped per word so a narrow screen breaks the line only between words.
 export default function TypingTitle({ text, className }) {
-  const letters = Array.from(text);
+  let i = 0;
+  const words = text.split(' ').map((word) => Array.from(word).map((ch) => ({ ch, i: i++ })));
   return (
-    <h1 className={className}>
-      {letters.map((ch, i) => (
-        <motion.span
-          key={i}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: i * 0.035, duration: 0.35, ease: 'easeOut' }}
-          className="inline-block"
-        >
-          {ch}
-        </motion.span>
-      ))}
-      <motion.span
-        className="ml-1 inline-block h-[1.1em] w-[2px] -translate-y-0.5 bg-[color:var(--accent)] align-middle"
-        animate={{ opacity: [1, 0, 1] }}
-        transition={{ duration: 1, repeat: Infinity }}
-        aria-hidden
-      />
+    <h1 className={className} aria-label={text}>
+      <span className="type-in" aria-hidden>
+        {words.map((letters, w) => (
+          <span key={w}>
+            {w > 0 && ' '}
+            <span className="word">
+              {letters.map(({ ch, i }) => (
+                <span key={i} style={{ '--i': i }}>{ch}</span>
+              ))}
+            </span>
+          </span>
+        ))}
+      </span>
+      <span className="caret" aria-hidden />
     </h1>
   );
 }
